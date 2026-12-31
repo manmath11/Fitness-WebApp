@@ -23,18 +23,22 @@ public class UserService {
 
 
     public UserResponse register(RegisterRequest request) {
-        User user = new User(
-            null,request.getEmail(),
-            request.getPassword(),
-            request.getFirstName(),
-            request.getLastName(),
-                Instant.parse("2025-12-08T14:49:41.208Z")
-                        .atZone(ZoneOffset.UTC).toLocalDateTime(),
-                Instant.parse("2025-12-08T14:49:41.208Z")
-                                .atZone(ZoneOffset.UTC).toLocalDateTime(),
-                List.of(),
-                List.of()
-        );
+        User user = User.builder()     //here used builder pattern to make application code simple
+                .email(request.getEmail())
+                .firstName(request.getFirstName())
+                .password(request.getPassword())
+                .lastName(request.getLastName())
+                .build();
+//            null,request.getEmail(),
+//            request.getPassword(),
+//            request.getFirstName(),
+//            request.getLastName(),
+//                null,
+//                Instant.parse("2025-12-08T14:49:41.208Z")
+//                                .atZone(ZoneOffset.UTC).toLocalDateTime(),
+//                List.of(),
+//                List.of()
+
         User savedUser = userRepository.save(user);
     return mapToResponse(savedUser);
 
